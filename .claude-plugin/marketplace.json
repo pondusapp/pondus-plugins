@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "pondus-plugins",
   "owner": {
-    "name": "lzmz"
+    "name": "Pondus"
   },
   "metadata": {
     "description": "Connect Claude to Pondus and import and review your statements."

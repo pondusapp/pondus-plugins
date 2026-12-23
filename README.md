@@ -1,7 +1,7 @@
 # Pondus plugins
 
 Skills and the connector that let an AI agent work with
-[Pondus](https://github.com/lzmz/pondus): Claude, Codex, Cursor, Gemini CLI or any agent that reads
+[Pondus](https://app.pondusapp.com): Claude, Codex, Cursor, Gemini CLI or any agent that reads
 skills and speaks MCP.
 
 | Skill | What it does |
@@ -16,7 +16,7 @@ statements", "how was my month?") and the agent uses the one that fits.
 ## Claude Code
 
 ```
-/plugin marketplace add lzmz/pondus-plugins
+/plugin marketplace add pondusapp/pondus-plugins
 /plugin install pondus@pondus-plugins
 ```
 
@@ -26,12 +26,12 @@ The plugin brings the Pondus connector and the three skills. Updates arrive with
 
 ## Claude (web and desktop)
 
-Customize > Plugins > Add > Add marketplace, enter `lzmz/pondus-plugins` and add the Pondus
+Customize > Plugins > Add > Add marketplace, enter `pondusapp/pondus-plugins` and add the Pondus
 plugin. On the plugin's Connectors tab, add Pondus and connect it.
 
 ## ChatGPT
 
-Settings > Plugins > Add > Add marketplace, enter `lzmz/pondus-plugins` and install `pondus`.
+Settings > Plugins > Add > Add marketplace, enter `pondusapp/pondus-plugins` and install `pondus`.
 
 ## Other agents
 
@@ -41,7 +41,7 @@ Settings > Plugins > Add > Add marketplace, enter `lzmz/pondus-plugins` and inst
 ## What the connector can do
 
 It is one remote MCP server, `https://hgdmrievedryoepdtoda.supabase.co/functions/v1/mcp`. The first call opens your browser to sign in to Pondus and
-approve the connection; revoke it in Pondus under Settings > Connected assistants. It reads your
+approve the connection; revoke it in Pondus under Settings > AI assistants. It reads your
 data and writes only through the actions Pondus exposes to assistants, each of which the skills run
 after you agree. Deleting sends movements to Pondus's trash for 30 days. Nothing here carries a key
 or runs on your machine except the optional PDF helper scripts, which only read the files you pass
