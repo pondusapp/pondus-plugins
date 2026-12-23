@@ -40,7 +40,7 @@ Settings > Plugins > Add > Add marketplace, enter `pondusapp/pondus-plugins` and
 
 ## What the connector can do
 
-It is one remote MCP server, `https://hgdmrievedryoepdtoda.supabase.co/functions/v1/mcp`. The first call opens your browser to sign in to Pondus and
+It is one remote MCP server, `https://mcp.pondusapp.com/mcp`. The first call opens your browser to sign in to Pondus and
 approve the connection; revoke it in Pondus under Settings > AI assistants. It reads your
 data and writes only through the actions Pondus exposes to assistants, each of which the skills run
 after you agree. Deleting sends movements to Pondus's trash for 30 days. Nothing here carries a key

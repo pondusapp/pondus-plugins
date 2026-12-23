@@ -3,7 +3,7 @@
 Pondus is one remote MCP server with sign-in through the browser (OAuth):
 
 ```
-https://hgdmrievedryoepdtoda.supabase.co/functions/v1/mcp
+https://mcp.pondusapp.com/mcp
 ```
 
 The first time the agent calls a Pondus tool it opens your browser to sign in and approve the
@@ -33,7 +33,7 @@ for you to approve the connection.
 In `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
 ```json
-{ "mcpServers": { "pondus": { "url": "https://hgdmrievedryoepdtoda.supabase.co/functions/v1/mcp" } } }
+{ "mcpServers": { "pondus": { "url": "https://mcp.pondusapp.com/mcp" } } }
 ```
 
 ## Gemini CLI
@@ -41,7 +41,7 @@ In `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 In `~/.gemini/settings.json`:
 
 ```json
-{ "mcpServers": { "pondus": { "httpUrl": "https://hgdmrievedryoepdtoda.supabase.co/functions/v1/mcp" } } }
+{ "mcpServers": { "pondus": { "httpUrl": "https://mcp.pondusapp.com/mcp" } } }
 ```
 
 ## Skills
