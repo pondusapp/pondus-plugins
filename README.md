@@ -52,6 +52,7 @@ them.
 ```
 skills/<name>/SKILL.md            one skill per folder, usable by any agent
 .mcp.json                         the Pondus connector, for Claude plugins
-.claude-plugin/marketplace.json   the Claude plugins: each one names its skills
+.claude-plugin/plugin.json        the plugin: its name, version and developer
+.claude-plugin/marketplace.json   the marketplace that lists it
 connectors/README.md              the connector setting for each agent
 ```

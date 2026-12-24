@@ -1,0 +1,17 @@
+{
+  "name": "pondus",
+  "version": "1.14.2",
+  "description": "Pondus connector with three skills: set up your account from your statements, import new statements (attached or from a folder) for any period, and review any period.",
+  "author": {
+    "name": "Pondus",
+    "url": "https://pondusapp.com"
+  },
+  "homepage": "https://pondusapp.com",
+  "repository": "https://github.com/pondusapp/pondus-plugins",
+  "keywords": [
+    "pondus",
+    "personal-finance",
+    "statements"
+  ],
+  "privacyPolicyUrl": "https://app.pondusapp.com/privacy"
+}

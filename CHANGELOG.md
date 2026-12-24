@@ -2,6 +2,7 @@
 
 ## 2026-12-23 (the connector's own address)
 
+- `pondus` 1.14.2: the plugin has its own manifest, which fixes Claude Code refusing to load it.
 - `pondus` 1.14.1: the plugin names Pondus as its developer.
 - `pondus` 1.14.0: the connector is at `https://mcp.pondusapp.com/mcp`. An assistant connected
   before has to connect again: disconnect it in Pondus under Settings > AI assistants, update the
