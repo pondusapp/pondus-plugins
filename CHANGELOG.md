@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (what repeats, reviewed at once)
+
+- `pondus` 1.16.0: `schedule_detected_patterns` schedules several repeating movements at once, as
+  Pondus found them; an ignored one can be suggested again. The three skills show them as one list
+  to add or ignore.
+
 ## 2026-12-24 (when each card falls due)
 
 - `pondus` 1.15.1: `pondus-import` points to its section on money that comes back where it is,

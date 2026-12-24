@@ -62,7 +62,8 @@ review, an amount to move to a goal). Offer to make the change; any write waits 
 propose the fix. Do not apply it without a yes.
 
 - `planning` says what is still empty: no budget (`hasBudget`), no goals, no recurring
-  movements, and repeating movements Pondus found that nobody confirmed (`suggestedPatterns`).
+  movements, and repeating movements Pondus found waiting for a yes or a no
+  (`suggestedPatterns`: `schedule_detected_patterns` adds them, `set_pattern_status` ignores them).
   Mention each in a line and offer the step that fills it, once; skip what the user already
   said they do not want.
 

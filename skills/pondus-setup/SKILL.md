@@ -131,9 +131,10 @@ categories, such as a trip or a move; offer them only when the user names such a
   (`create_categorization_rule`), and count before `apply_rule_to_uncategorized`.
 - `get_detected_patterns` lists what repeats (rent, salary, subscriptions, loan payments).
   Pondus looks for them after each import; `get_setup_gaps` counts those still unconfirmed in
-  `planning.suggestedPatterns`. Offer to schedule the ones the user confirms with
-  `create_recurring_rule`, naming the `patternId`, and to dismiss the rest
-  (`set_pattern_status`). A loan's payments are worth scheduling even when no pattern shows
+  `planning.suggestedPatterns`. Show them as one short list (name, amount, how often, next day)
+  and ask which to add: `schedule_detected_patterns` schedules several as found, and
+  `create_recurring_rule`, naming the `patternId`, one the user wants to change. Offer to ignore
+  the rest (`set_pattern_status` with `ignored`; `suggested` brings one back). A loan's payments are worth scheduling even when no pattern shows
   them yet, until its last one.
 
 ## 8. Budget and goals

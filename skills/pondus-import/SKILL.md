@@ -267,7 +267,9 @@ against itself, not what the account stores.
   imported as printed: say its breakdown is missing.
 - `import_draft` reports `newRecurringPatterns`, the repeating movements Pondus found for the
   first time. When there are any, list them (`get_detected_patterns`) in the report and offer to
-  schedule the ones the user confirms (`create_recurring_rule`).
+  schedule the ones the user confirms (`schedule_detected_patterns`, or `create_recurring_rule`
+  with the `patternId` for one they want to change) and to ignore the rest
+  (`set_pattern_status`).
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a
   category.
 - `search_transactions` for the period's largest movements and anything that looks odd (an
