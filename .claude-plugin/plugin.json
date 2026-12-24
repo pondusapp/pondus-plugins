@@ -1,6 +1,6 @@
 {
   "name": "pondus",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "description": "Pondus connector with three skills: set up your account from your statements, import new statements (attached or from a folder) for any period, and review any period.",
   "author": {
     "name": "Pondus",
