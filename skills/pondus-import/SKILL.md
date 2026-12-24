@@ -210,7 +210,7 @@ For each statement:
    category unnoticed. Follow a consistent history (`get_payee_history`); for a payee with none,
    pick from the user's own categories in `get_setup_context` the one that plainly fits what was
    bought. Ask when the history is mixed, when nothing fits plainly, for a person, a large
-   one-off, or money that comes back (see "Money that comes back" below); never create a
+   one-off, or money that comes back (see "Money that comes back" above); never create a
    category without a yes. Do not accept the preview's default category or kind unchecked. List
    the changes you propose and why, grouped by category.
 6. Once the user agrees, put the categories in the draft itself. When `get_import_contract`
