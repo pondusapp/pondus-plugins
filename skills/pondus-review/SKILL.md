@@ -37,6 +37,10 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
   pool and what is left of it per day, each fixed bill due, paid or over, and what is set aside
   for each non-monthly bill. The plan runs by month: for a shorter or longer period, compare
   against the share of the month that period covers and say so.
+- `get_debt_summary`: `cardStatements` says what each card's latest statement asks for, what is
+  left of it and when it falls due. Name the ones still to pay with their day. A card with a
+  null `dueDate` has no date on file: say so instead of guessing one. One past its day with an
+  amount left may be paid and not imported yet, so ask before calling it late.
 - `get_goals`: each goal's progress, and whether the period's saving keeps it on track.
 - `get_savings_forecast` when the user asks where they are heading.
 

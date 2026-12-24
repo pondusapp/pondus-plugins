@@ -83,7 +83,8 @@ after a yes. Never guess one; leave it out when no statement shows it and say so
 ## 4. Import the history
 
 Import the statements gathered in step 1, oldest month first, one month at a time, so each
-month's closing balances confirm the next one's opening. If the `pondus-import` skill is available, follow it for each month. Otherwise:
+month's closing balances confirm the next one's opening. A card statement goes in with the closing
+and due dates it prints, so Pondus can show when each card has to be paid. If the `pondus-import` skill is available, follow it for each month. Otherwise:
 `get_import_contract`, `submit_extracted_document`, `preview_import`, show the preview,
 `import_draft` with the `previewId` the user agreed to, then `get_account_balances` on each
 statement's last day against its printed closing balance. Stop at the first month that does not

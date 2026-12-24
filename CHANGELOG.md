@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 (when each card falls due)
+
+- `pondus` 1.15.0: a card statement is imported with the day it closed and falls due, and the
+  next closing and due dates it prints; a date it does not print is left out. `pondus-import` says
+  which card statement already closed and is missing, and offers `save_card_statements` to date
+  statements imported before. `pondus-review` says what each card asks for and by when.
+
 ## 2026-12-23 (the connector's own address)
 
 - `pondus` 1.14.2: the plugin has its own manifest, which fixes Claude Code refusing to load it.

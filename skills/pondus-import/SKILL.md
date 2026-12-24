@@ -53,7 +53,8 @@ The statements come one of two ways:
   report. Set the file up again whenever the user says the folders changed. The base currency
   and rate type come from `get_setup_context`; do not store them, nor any id.
 
-- `get_statement_coverage` shows each account's last movement and months with none. Use it to
+- `get_statement_coverage` shows each account's last movement and months with none, and for a
+  card `missingStatement`, the one that already closed and is not on file. Use it to
   say which statements look new, which are already on file and which months seem missing. A
   statement fully or partly on file is fine: the preview skips what exists, so nothing loads
   twice.
@@ -98,6 +99,9 @@ chains):
 
 - Account or wallet: opening balance + signed movements = printed closing balance.
 - Card: previous balance - payments - credits + purchases + taxes = total to pay.
+- Card dates: the closing and due dates, and the next closing and due dates when printed, are
+  read from the page, each under its own label. Leave out one the page does not print; never
+  work one out from another month.
 - Payslip: earnings - deductions = printed net pay.
 - The number of printed lines equals your rows.
 
@@ -177,7 +181,8 @@ instead of guessing, and follow the answer for that payee from then on:
 For each statement:
 
 1. Build the document in the shape `get_import_contract` describes: `documentType`,
-   `statementDate` (the close date for cards), `documentFacts` with the printed balances or
+   `statementDate` (the close date for cards), a card statement's `dueDate`, `nextClosingDate`
+   and `nextDueDate` when `get_import_contract` offers them and the page prints them, `documentFacts` with the printed balances or
    net pay and the printed line count, and one transaction per printed line with its operation
    or voucher number as `externalId` and its installment numbers when printed. Stay under the
    row and size limits; split a longer statement.
@@ -195,7 +200,8 @@ For each statement:
    as `offset` and the same arguments to see the rest; that keeps the same `previewId`.
 4. Show the user, per statement: how many rows import, how many are skipped as already on
    file, the rows refused and why, the history mismatches, the rows left in the default
-   category, and whether the count and balances reconcile. If they do not, the preview is not ready: explain the gap, and preview again with
+   category, and whether the count and balances reconcile. For a card, say the closing and due
+   dates it will save (`cardStatement`) and which one the statement did not print. If they do not reconcile, the preview is not ready: explain the gap, and preview again with
    `acceptDiscrepancies` only if the user still wants it imported. A row in
    `ledgerMismatches` would move the account's balance against what the statement prints; it
    cannot be accepted. Correct its movement type or flow and submit the document again.
@@ -238,6 +244,10 @@ against itself, not what the account stores.
   debts: compare with the total to pay. Report each currency's figure and the printed one. A
   small gap usually starts in an earlier statement: check earlier statement dates to find
   where, and fix the cause, never the total.
+- `get_statement_coverage` after a card statement: its dates are on file, and `missingStatement`
+  is null. When it names a closing date, that statement already closed and is not on file: ask the
+  user for it. For a statement on file without its dates, read them from the document and offer
+  `save_card_statements`, which saves dates alone and imports nothing.
 - `get_pending_withholdings` after a statement that charges or credits a withholding: say whether
   the credit it should have brought arrived. A charge marked `overdue` means a later statement came
   without its credit; tell the user, who checks it with the bank. When they say it will not come,
