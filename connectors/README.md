@@ -28,6 +28,15 @@ for you to approve the connection.
 `codex plugin marketplace add pondusapp/pondus-plugins`, then type `/plugins` in Codex and install
 `pondus`: it brings the connector and the skills, and asks you to sign in.
 
+## VS Code
+
+Run **MCP: Add Server** from the Command Palette, choose HTTP and enter the address, or add it to
+`mcp.json`:
+
+```json
+{ "servers": { "pondus": { "type": "http", "url": "https://mcp.pondusapp.com/mcp" } } }
+```
+
 ## Cursor
 
 In `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
@@ -52,7 +61,8 @@ agent reads skills from:
 | Agent | Folder |
 | --- | --- |
 | Claude Code | `~/.claude/skills/` (or install the plugin) |
+| VS Code | `~/.agents/skills/`, or `~/.copilot/skills/` |
 | Codex, Cursor, Gemini CLI | `~/.agents/skills/`, or the agent's own: `~/.cursor/skills/`, `~/.gemini/skills/` |
 
-These settings follow each agent's documentation as of November 2026; if one does not pick the
+These settings follow each agent's documentation as of December 2026; if one does not pick the
 connector or the skill up, check that agent's docs, since the locations still move.
