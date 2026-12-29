@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 (things the user owns)
+
+- `pondus` 1.17.0: a vehicle, a home or anything else owned can be part of net worth, worth what the
+  user estimates on a day (`set_property_value`). `pondus-setup` asks about them; `pondus-import`
+  and `pondus-review` offer to link the payment that bought one (`link_property_payment`), so it
+  stops counting as spending, and the income from selling it (`sold`), which leaves it worth zero.
+
 ## 2026-12-24 (what repeats, reviewed at once)
 
 - `pondus` 1.16.0: `schedule_detected_patterns` schedules several repeating movements at once, as

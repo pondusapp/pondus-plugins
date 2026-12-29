@@ -63,6 +63,10 @@ user says, and raise anything that does not fit:
   balance is what was still owed on the period's first day, and each payment is a transfer to
   it from the account that pays it. Purchases in installments on a card are not loans: the card
   statement carries them.
+- **Things the user owns**: ask whether they want a vehicle, a home or anything else of value in
+  their net worth. Each is an account with the vehicle, real_estate or other_property subtype, and
+  its opening balance is what it is worth on a day, as the user estimates it. Do not look a price
+  up or work out a depreciation unless they ask. A loan taken to buy it is an account of its own.
 
 Agree the final list, then create each account with `create_account` after the user confirms
 it. Every movement Pondus records names the account it went through, so every card, wallet,

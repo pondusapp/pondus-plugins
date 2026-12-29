@@ -78,6 +78,15 @@ propose the fix. Do not apply it without a yes.
   linking it with `link_movements` as an exchange.
 - Transfers still unlinked (`search_transactions` with `linked: false`) may be money that went
   to or came from someone else. Ask what they were before proposing a category.
+- A large payment for a vehicle, a home or another thing the user still owns is money that changed
+  form, not spending: offer to add it with `create_account` and link the payment with
+  `link_property_payment`. When one is sold, link the income the same way, with `sold` if the user no
+  longer has it: that leaves it worth zero from that day. If the money reached no account, set its
+  value to zero with `set_property_value` instead. One bought in installments cannot be linked: its
+  installments stay as spending, and its value is what the user says it is worth.
+- Net worth counts what the user owns at its last value (`valuedOn` in `get_setup_context`). When
+  that is over a year old, say so and offer to update it with the user's estimate. It is not money
+  at hand: leave it out of how long their savings last.
 - To recategorize several movements at once, use `categorize_movements`.
 - A movement with `parts` is split: each part counts in its own category and it is not
   uncategorized. Change its parts with `split_movement`, or give it one category again with

@@ -158,6 +158,10 @@ the user already has, and anything that does not is reported up front.
   received from another person is `other`, with its flow, never `account_transfer`; its
   category says what it was.
 - A cash withdrawal is `cash_withdrawal`; Pondus pairs it with the cash account.
+- A vehicle, a home or another thing the user keeps and could sell is not spending. Import its
+  payment as the statement prints it. Then ask whether they want the thing in their net worth, and if
+  so offer to add it with `create_account` and link the payment with `link_property_payment`. A
+  payment in installments stays in its plan and cannot be linked.
 - Money that comes back undoing an earlier movement keeps that movement's type with the
   opposite flow: a cancelled transfer is `account_transfer` inflow, a card's credit balance
   returned to the bank undoes a payment and is `debt_payment` outflow, and a charge returned is
