@@ -1,6 +1,6 @@
 ---
 name: pondus-import
-description: Import statements into Pondus - read the bank, wallet, card and payslip PDFs the user attaches or keeps in a statements folder, whatever period they cover, import them through the Pondus connector after the user approves each preview, check every balance against the statements, and tidy categories and rules. Use when the user has new statements, or asks to import, load, close or reconcile a period (a week, a month, a year) in Pondus.
+description: Import statements into Pondus - read the bank, wallet, card and payslip PDFs the user attaches or keeps in a statements folder, whatever period they cover, import them through the Pondus connector after the user approves each preview, check every balance against the statements, and tidy categories and rules. Use when the user has new statements, asks to import, load, close or reconcile a period (a week, a month, a year) in Pondus, or shows a receipt to add.
 ---
 
 # Pondus import
@@ -52,6 +52,8 @@ The statements come one of two ways:
   those with nothing new too. Skip a source only when the user says so, and say so in the
   report. Set the file up again whenever the user says the folders changed. The base currency
   and rate type come from `get_setup_context`; do not store them, nor any id.
+
+A receipt, or its photo, is not a statement: see step 4b.
 
 - `get_statement_coverage` shows each account's last movement and months with none, and for a
   card `missingStatement`, the one that already closed and is not on file. Use it to
@@ -246,6 +248,19 @@ For each statement:
 Import one statement at a time so each preview stays readable. Keep the `importRunId` each
 `import_draft` returns: it is how an import is taken back (step 5b).
 
+## 4b. A receipt instead of a statement
+
+One receipt is one movement. Read the store, the day, the total and its currency, and how it was
+paid; ask for the account when the receipt does not say. Look with `search_transactions` for the
+same amount around that day first: a card or a connected account may have brought it already. Then
+propose it with `add_movements` and import its preview after a yes. A receipt read badly is worse
+than one typed: when the total or the day is not clear, ask.
+
+When the receipt or the user says a promotion or the store will give money back, offer to note it
+on the movement once it is on file: `update_transaction` with `expectedRefund`, its amount and the
+last day it should arrive. Pondus finds the refund when it comes, and `get_scheduled_movements`
+lists the ones still due. The same goes for a purchase from a statement.
+
 ## 5. Check after importing
 
 A statement is closed only when this step passes. A preview that reconciles checks the document
@@ -279,9 +294,10 @@ against itself, not what the account stores.
   imported as printed: say its breakdown is missing.
 - When the statement holds a payment the tax profile deducts (rent, health plan, domestic staff,
   mortgage interest, life insurance, education, donations) and the user is paid by payslip, compare
-  it with `get_tax_profile`. If its monthly amount is missing or no longer the one they pay, say so
-  once and offer `update_tax_profile`, showing the value before and after. Skip it when
-  `countrySupported` is false.
+  it with `get_tax_profile`. A deduction named in `deductionCategories` follows its categories on
+  its own: check only that the payment landed in one of them. For the others, if the monthly amount
+  is missing or no longer the one they pay, say so once and offer `update_tax_profile`, showing the
+  value before and after. Skip it when `countrySupported` is false.
 - `import_draft` reports `newRecurringPatterns`, the repeating movements Pondus found for the
   first time. When there are any, list them (`get_detected_patterns`) in the report and offer to
   schedule the ones the user confirms (`schedule_detected_patterns`, or `create_recurring_rule`

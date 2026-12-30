@@ -120,7 +120,9 @@ Ask how the user is paid, and work from what they have, whatever the country or 
   `get_tax_profile` and ask for the civil status, the children they deduct and what they pay a
   month of each deductible expense (rent and whether its contract is registered, domestic staff,
   mortgage interest, life insurance, health, donations, education, funeral), in the currency it
-  names. The imported movements can suggest an amount, which the user confirms; never guess one.
+  names. When `get_tax_deductions` is available, offer first to read each deduction from the
+  categories it suggests (`deductionCategories`), so it follows what they pay without being typed;
+  an amount is for what no category holds. Never guess one.
   Show the whole profile and save it with `update_tax_profile` after a yes. If the preferences in
   `get_setup_context` hold no country, ask which one and offer `update_preferences`. Pondus only
   projects the tax with it: nothing is filed.
@@ -164,6 +166,9 @@ categories, such as a trip or a move; offer them only when the user names such a
 - Goals: ask what the user is saving for, how much and by when. Work out the monthly amount with
   their real savings (`get_financial_summary`), say whether it is realistic, and create the goal
   linked to the account that holds it (`create_savings_goal`).
+
+- Investments: only if the user has some and wants one, a target split by asset class
+  (`save_investment_targets`). The percentages are theirs; never suggest them.
 
 ## 9. Close
 

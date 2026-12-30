@@ -8,7 +8,7 @@ skills and speaks MCP.
 | --- | --- |
 | `pondus-setup` | Sets up a new account: proposes the accounts from your own statements and agrees them with you, then opening balances, a first import, categories, rules, recurring movements, a budget and goals. |
 | `pondus-import` | Imports your new statements, for any period: attach the PDFs, or point it once to the folder where you keep them. It imports after you approve each preview, checks every balance against the PDFs and proposes category and rule fixes. |
-| `pondus-review` | Any period in plain words (a week, a month, a year): income, spending and savings against your usual periods, budgets and goals, what stands out and what to adjust. Answers questions about your spending too, and about how your investments did, whole or by asset class, sector, country, currency or broker. |
+| `pondus-review` | Any period in plain words (a week, a month, a year): income, spending and savings against your usual periods, budgets and goals, what stands out and what to adjust. Answers questions about your spending too, and about how your investments did, whole or by asset class, sector, country, currency or broker, what is still to pay, what would happen if something changed, and whether installments pay off. |
 
 You do not pick a skill: ask in your own words ("set up my account", "import these
 statements", "how was my month?") and the agent uses the one that fits.

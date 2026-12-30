@@ -1,6 +1,6 @@
 ---
 name: pondus-review
-description: Review any period in Pondus in plain words (a week, a month, a quarter, a year, or a range the user names) - what came in, what went out and what was saved, against the user's usual periods of the same length, budgets and goals, what stands out, and what to adjust - and answer questions about the user's spending and investments. Use when the user asks how their week, month or year went, for a report or summary, how a budget or goal is doing, how much they spent on something, or how their investments did, whole or by asset class, sector, country, currency or broker.
+description: Review any period in Pondus in plain words (a week, a month, a quarter, a year, or a range the user names) - what came in, what went out and what was saved, against the user's usual periods of the same length, budgets and goals, what stands out, and what to adjust - and answer questions about the user's spending, investments, coming payments and plans. Use when the user asks how their week, month or year went, for a report or summary, how a budget or goal is doing, how much they spent on something, how their investments did, whole or by asset class, sector, country, currency or broker, what is still to pay and whether the money reaches, what would happen if they earned, spent or bought something else, or whether to pay for a purchase in installments.
 ---
 
 # Pondus review
@@ -22,7 +22,10 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 ## 1. The period in numbers
 
 - `get_financial_summary` for the period and the periods of the same length before it: take-home pay, other income,
-  spending and savings, and the savings rate.
+  spending and savings, and the savings rate. When the user earns or spends in Argentine pesos and
+  the periods are months apart, ask for `realPesos` too: those months are in pesos of the month
+  `pricesOf` names, so they say whether the pay gained or lost against prices. Never compare pesos
+  of different months without it.
 - `get_category_variance` over the last year: which of the user's categories were above or below
   their usual range in the period.
 - `get_tag_totals` for the period when the user has tags: what each one (a trip, a move) came
@@ -46,7 +49,24 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
   brought to the card from another one since that statement: name it as owed, apart from what is
   to pay now. When no plan in `plans` carries it, ask how many installments the bank bills it in.
 - `get_goals`: each goal's progress, and whether the period's saving keeps it on track.
+- `get_recurring_rules`: `fixedCosts` is what the bills and subscriptions that repeat cost by the
+  month. Name the ones whose `priceChange` went up, with the percentage and since when.
 - `get_savings_forecast` when the user asks where they are heading.
+
+## 2a. What comes next
+
+Skip this for a period that ended before last month.
+
+`get_scheduled_movements`, to the end of the month unless the user asks for another day:
+
+- what is still to pay, by day. An `overdue` entry was never recorded: ask whether it was paid.
+  An `unrecorded` one is a card payment with no movement on file, which may well be paid;
+- `expectedBalances`: what the accounts hold once all of it happens, and the first day the money
+  does not reach (`shortfall`). It counts nothing of the spending nobody scheduled, so say so, and
+  say how many entries had no amount (`withoutAmount`);
+- `refundsExpected`: money a promotion or a store still owes. Name the late ones (`overdue`) so the
+  user can claim them, and offer to take back one that will not come (`update_transaction` with
+  `expectedRefund` null). One that arrived leaves the list on its own.
 
 ## 2b. What they have
 
@@ -54,13 +74,19 @@ Only when the user has investments, or asks about their wealth or their income t
 
 - `get_net_worth_history` over the period: what they own less what they owe at its start and end.
   Say how much of the change is what they saved and leave the rest as prices and exchange rates.
-- `get_portfolio` for what they hold today; step 2c for how it did. `get_portfolio_allocation`,
-  `get_portfolio_risk` and `get_dividend_calendar` only when the user asks about them. Name
+- `get_portfolio` for what they hold today; step 2c for how it did. `get_portfolio_allocation`
+  compares the split by asset class with the one the user wants: say how far it is only when
+  `targetSplit` is not null. `get_portfolio_risk` only when the user asks. Name
   positions without a price or a cost instead of counting them as zero.
 - `get_income_tax_projection` when they are paid by payslip: what was withheld this year and the
   range for the months left. Call it an estimate, and say so if `scaleUnconfirmed` is true, if
   `excludedCurrencies` left pay out, or if `monthsWithoutDeductions` names a month whose payslip
   lines need a look.
+- `get_tax_deductions`, when they are paid by payslip in Argentina and `reportUntil` is near or
+  they ask: what they paid in the year of each deductible expense, to report to ARCA. Offer the
+  `suggested` ones as a list to count or not, saved with `update_tax_profile`
+  (`deductionCategories`: the category ids, or an empty list for one they do not want). Say that
+  each payment needs its invoice and that legal caps are not applied.
 
 ## 2c. How the investments did
 
@@ -78,6 +104,10 @@ section otherwise, without mentioning it.
   `get_portfolio_gains` gives it (for instance the key of a sector in `sectors`). It counts only
   those positions, without cash, so the segments do not add up to the portfolio's return.
 
+- What they paid: `get_dividend_calendar` for the period, net of tax kept back. Its
+  `expectedNextTwelveMonths` repeats what each position held paid over the last year, so call it
+  an estimate, not payments already announced.
+
 Say what limits a figure, in one line, when it applies:
 
 - `firstDay` after the start of the period: the return covers from that day, not the whole period.
@@ -94,6 +124,8 @@ Lead with three lines: earned, spent, saved, each against a usual period of the 
 - the two or three categories that moved most, with the movements behind them;
 - how net worth moved, when step 2b applies;
 - whether the flexible pool lasts the month, and any fixed bill that cost more than planned;
+- what is still to pay this month and whether the money reaches, and refunds that are late;
+- fixed costs that went up;
 - goals ahead or behind;
 - what the investments gained and their return, when there are any;
 - anything unusual worth a look.
@@ -149,8 +181,22 @@ search may miss some (a payee written several ways), say so and show the variant
 the movements behind it. For "how did my stocks do this year" or "which sector gained the most",
 follow step 2c.
 
+For a question about what would happen, use the tool that works it out instead of doing the sums:
+
+- "What if I earn less, move, buy a car": `get_scenario`, with each change stated as the user says
+  it. Ask for an amount they leave out. Compare the two paths: what they save, net worth, the month
+  the money runs out and when each goal is reached. Say that it averages up to a year in dollars and
+  assumes no inflation, raise or return on investments. It stores nothing.
+- "Can I pay everything this month": `get_scheduled_movements`, as in step 2a.
+- "Is it better to pay in installments": `compare_installment_offer` with the price paying at once
+  after any discount, the number and amount of the installments and when the first one is paid. Give
+  the verdict and the price below which paying at once wins (`payAtOnceBelow`). Without a rate it
+  uses Argentina's last inflation, so for another currency ask for one.
+- "Where do I put new money": `get_portfolio_allocation` with `newMoneyUsd`, only against a target
+  the user set (`save_investment_targets`, with percentages they choose).
+
 ## Do not
 
 - Estimate a figure the tools do not give.
 - Change anything without the user's yes.
-- Give investment advice; describe what the data shows.
+- Give investment advice, or propose a target split; describe what the data shows.

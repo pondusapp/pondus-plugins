@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30 (what comes next, and what if)
+
+- `pondus` 1.21.0: `pondus-review` says what is still to pay, whether the money reaches and which
+  refunds are late (`get_scheduled_movements`), which fixed costs went up (`get_recurring_rules`),
+  how months in pesos compare without inflation (`get_financial_summary` with `realPesos`) and what
+  the year holds of each tax deduction (`get_tax_deductions`). It answers what would happen if
+  something changed (`get_scenario`) and whether to pay in installments
+  (`compare_installment_offer`). `pondus-setup` reads deductions from categories and saves a target
+  split the user chooses (`save_investment_targets`). `pondus-import` adds a receipt as a movement
+  and notes the refund a purchase expects (`update_transaction` with `expectedRefund`).
+
 ## 2026-12-30 (how each part of the portfolio did)
 
 - `pondus` 1.20.0: `pondus-review` says how each part of the portfolio did: the return

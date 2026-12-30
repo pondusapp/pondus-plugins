@@ -11,7 +11,7 @@
     {
       "name": "pondus",
       "source": "./",
-      "description": "Pondus connector with three skills: set up your account from your statements, import new statements (attached or from a folder) for any period, and review any period.",
+      "description": "Pondus connector with three skills: set up your account from your statements, import new statements (attached or from a folder) for any period, and review any period and what comes next.",
       "category": "productivity"
     }
   ]
