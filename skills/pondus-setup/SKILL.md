@@ -122,7 +122,8 @@ Ask how the user is paid, and work from what they have, whatever the country or 
   mortgage interest, life insurance, health, donations, education, funeral), in the currency it
   names. When `get_tax_deductions` is available, offer first to read each deduction from the
   categories it suggests (`deductionCategories`), so it follows what they pay without being typed;
-  an amount is for what no category holds. Never guess one.
+  an amount is for what no category holds. A list replaces the one saved, so send every category
+  that counts. Never guess an amount.
   Show the whole profile and save it with `update_tax_profile` after a yes. If the preferences in
   `get_setup_context` hold no country, ask which one and offer `update_preferences`. Pondus only
   projects the tax with it: nothing is filed.

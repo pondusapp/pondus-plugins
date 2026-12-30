@@ -57,9 +57,11 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 
 Skip this for a period that ended before last month.
 
-`get_scheduled_movements`, to the end of the month unless the user asks for another day:
+`get_scheduled_movements`, to the end of the month unless the user asks for another day (it reads
+up to about two months ahead):
 
-- what is still to pay, by day. An `overdue` entry was never recorded: ask whether it was paid.
+- what is still to pay and to come in (`direction`), by day. An `overdue` entry passed its day and
+  was never recorded: ask whether it was paid, or whether the money arrived.
   An `unrecorded` one is a card payment with no movement on file, which may well be paid;
 - `expectedBalances`: what the accounts hold once all of it happens, and the first day the money
   does not reach (`shortfall`). It counts nothing of the spending nobody scheduled, so say so, and
@@ -85,7 +87,8 @@ Only when the user has investments, or asks about their wealth or their income t
 - `get_tax_deductions`, when they are paid by payslip in Argentina and `reportUntil` is near or
   they ask: what they paid in the year of each deductible expense, to report to ARCA. Offer the
   `suggested` ones as a list to count or not, saved with `update_tax_profile`
-  (`deductionCategories`: the category ids, or an empty list for one they do not want). Say that
+  (`deductionCategories`: the category ids, or an empty list for one they do not want). A list
+  replaces the one saved, so send the categories already in `counted` with the new ones. Say that
   each payment needs its invoice and that legal caps are not applied.
 
 ## 2c. How the investments did
