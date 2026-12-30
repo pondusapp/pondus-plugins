@@ -269,6 +269,11 @@ against itself, not what the account stores.
 - Payslip lines that return tax withheld earlier stay in the category of the tax they return, so
   they lower that tax instead of counting as other income. A payslip that prints only totals is
   imported as printed: say its breakdown is missing.
+- When the statement holds a payment the tax profile deducts (rent, health plan, domestic staff,
+  mortgage interest, life insurance, education, donations) and the user is paid by payslip, compare
+  it with `get_tax_profile`. If its monthly amount is missing or no longer the one they pay, say so
+  once and offer `update_tax_profile`, showing the value before and after. Skip it when
+  `countrySupported` is false.
 - `import_draft` reports `newRecurringPatterns`, the repeating movements Pondus found for the
   first time. When there are any, list them (`get_detected_patterns`) in the report and offer to
   schedule the ones the user confirms (`schedule_detected_patterns`, or `create_recurring_rule`

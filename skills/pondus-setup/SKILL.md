@@ -115,6 +115,15 @@ Ask how the user is paid, and work from what they have, whatever the country or 
   credit is the income. Give it the salary or income category that fits.
 - **Tax the payslip returns** (a refund of tax withheld earlier): keep it in the category of
   the tax it returns, so it lowers that tax instead of counting as other income.
+- **Tax profile**: when payslips are on file and `get_setup_gaps` says under `taxProfile` that the
+  country is supported (`countrySupported`) and the profile was never saved (`neverSaved`), read
+  `get_tax_profile` and ask for the civil status, the children they deduct and what they pay a
+  month of each deductible expense (rent and whether its contract is registered, domestic staff,
+  mortgage interest, life insurance, health, donations, education, funeral), in the currency it
+  names. The imported movements can suggest an amount, which the user confirms; never guess one.
+  Show the whole profile and save it with `update_tax_profile` after a yes. If the preferences in
+  `get_setup_context` hold no country, ask which one and offer `update_preferences`. Pondus only
+  projects the tax with it: nothing is filed.
 
 ## 6. Categories and roles
 

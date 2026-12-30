@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 (the tax profile)
+
+- `pondus` 1.18.0: `pondus-setup` fills in the tax profile Pondus projects income tax from
+  (`update_tax_profile`) and the country when it is missing (`update_preferences`);
+  `pondus-import` offers to update a deduction when a payment shows it changed. `pondus-review`
+  says how net worth and investments moved, and the income tax expected for the rest of the year
+  (`get_income_tax_projection`).
+
 ## 2026-12-29 (things the user owns)
 
 - `pondus` 1.17.0: a vehicle, a home or anything else owned can be part of net worth, worth what the

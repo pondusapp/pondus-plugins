@@ -44,11 +44,27 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 - `get_goals`: each goal's progress, and whether the period's saving keeps it on track.
 - `get_savings_forecast` when the user asks where they are heading.
 
+## 2b. What they have
+
+Only when the user has investments, or asks about their wealth or their income tax:
+
+- `get_net_worth_history` over the period: what they own less what they owe at its start and end.
+  Say how much of the change is what they saved and leave the rest as prices and exchange rates.
+- `get_portfolio` for what they hold today and `get_portfolio_performance` for the period's return
+  next to its reference. `get_portfolio_allocation`, `get_portfolio_risk` and
+  `get_dividend_calendar` only when the user asks about them. Name positions without a price or a
+  cost instead of counting them as zero.
+- `get_income_tax_projection` when they are paid by payslip: what was withheld this year and the
+  range for the months left. Call it an estimate, and say so if `scaleUnconfirmed` is true, if
+  `excludedCurrencies` left pay out, or if `monthsWithoutDeductions` names a month whose payslip
+  lines need a look.
+
 ## 3. Report
 
 Lead with three lines: earned, spent, saved, each against a usual period of the same length. Then, briefly:
 
 - the two or three categories that moved most, with the movements behind them;
+- how net worth moved, when step 2b applies;
 - whether the flexible pool lasts the month, and any fixed bill that cost more than planned;
 - goals ahead or behind;
 - anything unusual worth a look.
