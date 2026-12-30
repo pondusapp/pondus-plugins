@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 (debt refinanced on a card)
+
+- `pondus` 1.19.0: `pondus-import` says how a debt turned into installments on a card goes in, and
+  puts installments already on file on their plan (`update_transaction` with `installment`).
+  `pondus-review` tells debt moved to a card (`movedIn`) from what its statement asks for, says
+  when the accounts hold less than the plan leaves to spend, and compares the user's own
+  categories. `pondus-setup` agrees what a category counts as before creating it.
+
 ## 2026-12-30 (the tax profile)
 
 - `pondus` 1.18.0: `pondus-setup` fills in the tax profile Pondus projects income tax from

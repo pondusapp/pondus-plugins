@@ -129,9 +129,10 @@ Ask how the user is paid, and work from what they have, whatever the country or 
 
 From the imported movements (all the months loaded so far), propose a small set of categories grouped by what they are for
 (housing, food, transport, health, income and so on), keeping every category that exists. Each
-gets the reporting role that fits (`assign_category_role`), since the role decides where it
-counts in income, spending and savings. Create them after a yes (`create_group`,
-`create_category`), then categorize the month: show the proposed category per payee, read
+is created with the reporting role that fits, since the role decides where it counts in income,
+spending and savings; when it is not clear, ask. Create them after a yes (`create_group`,
+`create_category`), and use `assign_category_role` only for a category that already exists and
+counts in the wrong place. Then categorize the month: show the proposed category per payee, read
 `get_payee_history` when a payee already has one, and apply with `categorize_movements` (many
 movements at once), `update_transaction` (one), `split_movement` (one purchase the user says
 held several categories) or a rule. Tags (`create_tag`, `tag_movements`) group movements across
@@ -153,7 +154,7 @@ categories, such as a trip or a move; offer them only when the user names such a
 ## 8. Budget and goals
 
 - Budget: a monthly plan, based on the months imported, using the typical month rather than the
-  last one (`get_category_variance` gives each bucket's usual range). Agree the expected monthly
+  last one (`get_category_variance` gives each category's usual range). Agree the expected monthly
   income and what to put aside, and save the plan (`save_budget_plan`). Then go through the
   bills: one that comes every month for about the same amount is fixed; one that comes every few
   months (insurance, a yearly subscription) is non-monthly, with its amount and how many months

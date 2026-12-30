@@ -162,6 +162,14 @@ the user already has, and anything that does not is reported up front.
   payment as the statement prints it. Then ask whether they want the thing in their net worth, and if
   so offer to add it with `create_account` and link the payment with `link_property_payment`. A
   payment in installments stays in its plan and cannot be linked.
+- Debt the bank refinances on a card (a balance, or another debt, turned into fixed installments)
+  is an installment plan of that card: import each installment as the statement prints it, with
+  its number and total, and the ones to come follow from the plan. Do not also move the whole debt
+  to the card with a transfer, or it is owed twice. When the purchases behind it are already on
+  file, its installments would count that spending again: say so and agree with the user on a
+  category that counts as neither income nor spending. Installments already on file without their
+  number are put on the plan with `update_transaction` and `installment`, one `groupId` for all of
+  them, after a yes; then read the plan back in `get_debt_summary`.
 - Money that comes back undoing an earlier movement keeps that movement's type with the
   opposite flow: a cancelled transfer is `account_transfer` inflow, a card's credit balance
   returned to the bank undoes a payment and is `debt_payment` outflow, and a charge returned is

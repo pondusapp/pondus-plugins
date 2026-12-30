@@ -23,8 +23,8 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 
 - `get_financial_summary` for the period and the periods of the same length before it: take-home pay, other income,
   spending and savings, and the savings rate.
-- `get_category_variance` over the last year: which buckets were above or below their usual
-  range in the period.
+- `get_category_variance` over the last year: which of the user's categories were above or below
+  their usual range in the period.
 - `get_tag_totals` for the period when the user has tags: what each one (a trip, a move) came
   to across categories.
 - `search_transactions` for the period's largest movements and anything new: a payee not seen
@@ -35,12 +35,16 @@ figure is in. Work only through the Pondus connector tools (named like `get_setu
 
 - `get_budget`: the household's monthly plan and this month read against it - the flexible
   pool and what is left of it per day, each fixed bill due, paid or over, and what is set aside
-  for each non-monthly bill. The plan runs by month: for a shorter or longer period, compare
+  for each non-monthly bill. What is left to spend is never more than the open accounts hold:
+  when `leftToSpend` is below `leftOfPool`, say the plan leaves the larger figure but the accounts
+  hold less, so the smaller one is what they can use. The plan runs by month: for a shorter or longer period, compare
   against the share of the month that period covers and say so.
 - `get_debt_summary`: `cardStatements` says what each card's latest statement asks for, what is
   left of it and when it falls due. Name the ones still to pay with their day. A card with a
   null `dueDate` has no date on file: say so instead of guessing one. One past its day with an
-  amount left may be paid and not imported yet, so ask before calling it late.
+  amount left may be paid and not imported yet, so ask before calling it late. `movedIn` is debt
+  brought to the card from another one since that statement: name it as owed, apart from what is
+  to pay now. When no plan in `plans` carries it, ask how many installments the bank bills it in.
 - `get_goals`: each goal's progress, and whether the period's saving keeps it on track.
 - `get_savings_forecast` when the user asks where they are heading.
 
