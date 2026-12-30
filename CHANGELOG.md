@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 (how each part of the portfolio did)
+
+- `pondus` 1.20.0: `pondus-review` says how each part of the portfolio did: the return
+  of an asset class, sector, country, currency, exposure or broker
+  (`get_portfolio_performance`), and the gain since each purchase by any of them
+  (`get_portfolio_gains`). It says from which day there are values and which days are estimates.
+
 ## 2026-12-30 (debt refinanced on a card)
 
 - `pondus` 1.19.0: `pondus-import` says how a debt turned into installments on a card goes in, and

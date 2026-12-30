@@ -1,6 +1,6 @@
 ---
 name: pondus-review
-description: Review any period in Pondus in plain words (a week, a month, a quarter, a year, or a range the user names) - what came in, what went out and what was saved, against the user's usual periods of the same length, budgets and goals, what stands out, and what to adjust - and answer questions about the user's spending. Use when the user asks how their week, month or year went, for a report or summary, how a budget or goal is doing, or how much they spent on something.
+description: Review any period in Pondus in plain words (a week, a month, a quarter, a year, or a range the user names) - what came in, what went out and what was saved, against the user's usual periods of the same length, budgets and goals, what stands out, and what to adjust - and answer questions about the user's spending and investments. Use when the user asks how their week, month or year went, for a report or summary, how a budget or goal is doing, how much they spent on something, or how their investments did, whole or by asset class, sector, country, currency or broker.
 ---
 
 # Pondus review
@@ -54,14 +54,38 @@ Only when the user has investments, or asks about their wealth or their income t
 
 - `get_net_worth_history` over the period: what they own less what they owe at its start and end.
   Say how much of the change is what they saved and leave the rest as prices and exchange rates.
-- `get_portfolio` for what they hold today and `get_portfolio_performance` for the period's return
-  next to its reference. `get_portfolio_allocation`, `get_portfolio_risk` and
-  `get_dividend_calendar` only when the user asks about them. Name positions without a price or a
-  cost instead of counting them as zero.
+- `get_portfolio` for what they hold today; step 2c for how it did. `get_portfolio_allocation`,
+  `get_portfolio_risk` and `get_dividend_calendar` only when the user asks about them. Name
+  positions without a price or a cost instead of counting them as zero.
 - `get_income_tax_projection` when they are paid by payslip: what was withheld this year and the
   range for the months left. Call it an estimate, and say so if `scaleUnconfirmed` is true, if
   `excludedCurrencies` left pay out, or if `monthsWithoutDeductions` names a month whose payslip
   lines need a look.
+
+## 2c. How the investments did
+
+Only when `get_portfolio` has positions, or results of ones already sold (`metrics`). Skip this
+section otherwise, without mentioning it.
+
+- `get_portfolio_performance` for the period: what the portfolio gained once deposits and
+  withdrawals are taken out (`contributionReturn`), and its return against the benchmarks
+  (`comparison`).
+- `get_portfolio_gains`, when the user asks what is behind it: the gain since each purchase by
+  asset class, sector, country, currency, exposure, broker or account (`groupBy`), with the
+  instruments of each group. It runs from each purchase to today whatever the period, so never
+  present it as what the period gained.
+- How one segment did in the period: `get_portfolio_performance` with its key, as
+  `get_portfolio_gains` gives it (for instance the key of a sector in `sectors`). It counts only
+  those positions, without cash, so the segments do not add up to the portfolio's return.
+
+Say what limits a figure, in one line, when it applies:
+
+- `firstDay` after the start of the period: the return covers from that day, not the whole period.
+  `heldBeforeRecords` names the instruments held before their values were recorded.
+- `estimatedPeriods` within the period: Pondus worked those days out because no account reported
+  them. Name the dates.
+- `positionsWithoutCost` or `soldWithoutPurchase`: the gain leaves out what those would add. Offer
+  to import the missing purchases when the user has them. A null gain is unknown, not zero.
 
 ## 3. Report
 
@@ -71,6 +95,7 @@ Lead with three lines: earned, spent, saved, each against a usual period of the 
 - how net worth moved, when step 2b applies;
 - whether the flexible pool lasts the month, and any fixed bill that cost more than planned;
 - goals ahead or behind;
+- what the investments gained and their return, when there are any;
 - anything unusual worth a look.
 
 End with one or two suggestions the user can act on (a bill to plan as fixed or non-monthly, a subscription to
@@ -121,7 +146,8 @@ For a question such as "how much did I spend on delivery this year", use `search
 with the period and the category or payee, and say how many movements the answer covers. If the
 search may miss some (a payee written several ways), say so and show the variants found. For
 "how much did the trip cost", use `get_tag_totals`, and `search_transactions` with its `tagId` for
-the movements behind it.
+the movements behind it. For "how did my stocks do this year" or "which sector gained the most",
+follow step 2c.
 
 ## Do not
 
