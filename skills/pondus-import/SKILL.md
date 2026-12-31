@@ -301,8 +301,13 @@ against itself, not what the account stores.
 - `import_draft` reports `newRecurringPatterns`, the repeating movements Pondus found for the
   first time. When there are any, list them (`get_detected_patterns`) in the report and offer to
   schedule the ones the user confirms (`schedule_detected_patterns`, or `create_recurring_rule`
-  with the `patternId` for one they want to change) and to ignore the rest
-  (`set_pattern_status`).
+  with the `patternId`, and the pattern's `matchText`, for one they want to change) and to ignore
+  the rest (`set_pattern_status`).
+- `get_recurring_rules`: an active rule with a null `matchText` never links its payments. When the
+  statement holds a payment of one, offer to add the text with `update_recurring_rule`: the part of
+  the payment's payee (its reference when it has no payee) that stays the same every time, without
+  a date, number or code. It links the payments imported from then on. Skip a rule on the payroll
+  account: a payslip arrives line by line, so no text covers it.
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a
   category.
 - `search_transactions` for the period's largest movements and anything that looks odd (an

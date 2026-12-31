@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 (a recurring payment links itself)
+
+- `pondus` 1.22.0: `pondus-setup` gives each recurring rule the words its payments carry in the
+  statement (`matchText`), so the ones imported later are linked to it, and `pondus-import` offers
+  to add them to a rule that has none (`update_recurring_rule`).
+
 ## 2026-12-30 (what comes next, and what if)
 
 - `pondus` 1.21.0: `pondus-review` says what is still to pay, whether the money reaches and which

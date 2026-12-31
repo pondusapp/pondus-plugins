@@ -151,8 +151,15 @@ categories, such as a trip or a move; offer them only when the user names such a
   `planning.suggestedPatterns`. Show them as one short list (name, amount, how often, next day)
   and ask which to add: `schedule_detected_patterns` schedules several as found, and
   `create_recurring_rule`, naming the `patternId`, one the user wants to change. Offer to ignore
-  the rest (`set_pattern_status` with `ignored`; `suggested` brings one back). A loan's payments are worth scheduling even when no pattern shows
-  them yet, until its last one.
+  the rest (`set_pattern_status` with `ignored`; `suggested` brings one back). A loan's payments
+  are worth scheduling even when no pattern shows them yet, until its last one.
+- Give every rule made with `create_recurring_rule` its `matchText`: the words Pondus recognises
+  each imported payment by, without which none is ever linked to the rule. For a detected
+  pattern, take its `matchText`; a null one means no text would work, as for a payslip, which
+  arrives line by line. Otherwise take it from a past payment: the part of its payee (its reference
+  when it has no payee) that stays the same every time, without a date, number or code. With no
+  past payment to read, leave it out and say that the rule will not link its payments until it has
+  one.
 
 ## 8. Budget and goals
 
