@@ -5,6 +5,8 @@
 - `pondus` 1.22.1: `pondus-import` says that own transfers are linked minutes after both sides are
   on file, not overnight, and both `pondus-import` and `pondus-setup` that a recurring rule without
   `matchText` recognises its payments by its payee or its name.
+- `pondus` 1.22.2: `pondus-review` offers to record a past due payment already on file by giving its
+  rule the words the statement prints.
 
 ## 2026-12-31 (a recurring payment links itself)
 

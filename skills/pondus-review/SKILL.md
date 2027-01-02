@@ -61,7 +61,9 @@ Skip this for a period that ended before last month.
 up to about two months ahead):
 
 - what is still to pay and to come in (`direction`), by day. An `overdue` entry passed its day and
-  was never recorded: ask whether it was paid, or whether the money arrived.
+  was never recorded: ask whether it was paid, or whether the money arrived. When its movement is
+  on file under other words, offer to give the rule those words (`update_recurring_rule`,
+  `matchText`), which records it and the next ones.
   An `unrecorded` one is a card payment with no movement on file, which may well be paid;
 - `expectedBalances`: what the accounts hold once all of it happens, and the first day the money
   does not reach (`shortfall`). It counts nothing of the spending nobody scheduled, so say so, and
