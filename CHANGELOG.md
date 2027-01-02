@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 (what Pondus now links by itself)
+
+- `pondus` 1.22.1: `pondus-import` says that own transfers are linked minutes after both sides are
+  on file, not overnight, and both `pondus-import` and `pondus-setup` that a recurring rule without
+  `matchText` recognises its payments by its payee or its name.
+
 ## 2026-12-31 (a recurring payment links itself)
 
 - `pondus` 1.22.0: `pondus-setup` gives each recurring rule the words its payments carry in the

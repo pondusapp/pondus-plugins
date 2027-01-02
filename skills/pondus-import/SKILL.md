@@ -303,11 +303,13 @@ against itself, not what the account stores.
   schedule the ones the user confirms (`schedule_detected_patterns`, or `create_recurring_rule`
   with the `patternId`, and the pattern's `matchText`, for one they want to change) and to ignore
   the rest (`set_pattern_status`).
-- `get_recurring_rules`: an active rule with a null `matchText` never links its payments. When the
-  statement holds a payment of one, offer to add the text with `update_recurring_rule`: the part of
-  the payment's payee (its reference when it has no payee) that stays the same every time, without
-  a date, number or code. It links the payments imported from then on. Skip a rule on the payroll
-  account: a payslip arrives line by line, so no text covers it.
+- `get_recurring_rules`: a movement imported records the scheduled payment it is, by the rule's
+  `matchText`, or by its payee or name when that is null. When the statement holds a payment of a
+  rule with a null one and words it differently, offer to add the text with
+  `update_recurring_rule`: the part of the payment's payee (its reference when it has no payee)
+  that stays the same every time, without a date, number or code. What is already on file is
+  looked at again too. Skip a rule on the payroll account: a payslip arrives line by line, so no
+  text covers it.
 - `get_setup_gaps`: accounts without an opening balance, and movements left without a
   category.
 - `search_transactions` for the period's largest movements and anything that looks odd (an
@@ -374,13 +376,14 @@ it would catch.
 
 Briefly: rows imported per account, each balance against its statement, what was skipped,
 category changes made or proposed and why, rule changes, and what is left for the user.
-Transfers between the user's own accounts and card payments are linked by Pondus overnight; do
-not link those by hand. Link a pair yourself (`link_movements`, after a yes, naming the leg the
-money left by and the leg it arrived by) only when Pondus cannot:
+Pondus links transfers between the user's own accounts and card payments by itself, minutes
+after both sides are on file; do not link those by hand. Link a pair yourself (`link_movements`,
+after a yes, naming the leg the money left by and the leg it arrived by) only when Pondus cannot:
 
 - a currency exchange the statement printed as a plain expense and income (dollars sold, pesos
   received the same day): until linked as an exchange it counts as spending and income;
-- a transfer between two of the user's accounts still unlinked after the overnight run.
+- a transfer between two of the user's accounts still unlinked well after both sides were
+  imported.
 
 Show both legs with their dates and amounts first. A transfer moves one currency between two
 accounts; an exchange converts one currency into another and may sit in one account.

@@ -154,12 +154,11 @@ categories, such as a trip or a move; offer them only when the user names such a
   the rest (`set_pattern_status` with `ignored`; `suggested` brings one back). A loan's payments
   are worth scheduling even when no pattern shows them yet, until its last one.
 - Give every rule made with `create_recurring_rule` its `matchText`: the words Pondus recognises
-  each imported payment by, without which none is ever linked to the rule. For a detected
-  pattern, take its `matchText`; a null one means no text would work, as for a payslip, which
-  arrives line by line. Otherwise take it from a past payment: the part of its payee (its reference
-  when it has no payee) that stays the same every time, without a date, number or code. With no
-  past payment to read, leave it out and say that the rule will not link its payments until it has
-  one.
+  each imported payment by. Without it the rule goes by its payee or its name, which a statement
+  often words differently. For a detected pattern, take its `matchText`; a null one means no text
+  would work, as for a payslip, which arrives line by line. Otherwise take it from a past payment:
+  the part of its payee (its reference when it has no payee) that stays the same every time,
+  without a date, number or code. With no past payment to read, leave it out.
 
 ## 8. Budget and goals
 
